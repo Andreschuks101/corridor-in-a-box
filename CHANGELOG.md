@@ -11,6 +11,10 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html) once it reache
 
 - `@corridor/receipts` defines the shared `Receipt` type and Zod schema, including provenance, SEP status values and decimal-string `Money` amounts.
 
+### Added — ed25519 receipt signature verification (#845)
+
+- `@corridor/receipts` exports `verifyReceiptSignature` with distinct errors for malformed input, invalid public keys and invalid signatures.
+
 ### Added — receipts contract domain key bindings (#890)
 
 - `contracts/receipts` adds admin and attester roles plus attester-authorised `bind_key(domain, key)` storage.
