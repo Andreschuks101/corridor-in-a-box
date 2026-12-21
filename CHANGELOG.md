@@ -21,6 +21,10 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html) once it reache
 
 - `docs/threat-model.md` section 3.6 covers forgery, key compromise, replay, griefing and oracle manipulation for receipts, each marked mitigated, open or accepted.
 
+### Added — root `AGENTS.md` and `pnpm verify:all` script (#1061)
+
+- Added root `AGENTS.md` (package map, workspace/web/contract verification commands, and repository rules complementing `web/AGENTS.md`) and `pnpm verify:all` in root `package.json` to run lint, typecheck, unit tests, and an offline manifest check in one command.
+
 ### Added — end-to-end third-party adapter integration tutorial (#1059)
 
 - Expanded `docs/adapters.md` with a step-by-step walkthrough from `scripts/create-adapter.ts` through manifest declaration, `AnchorAdapter` implementation (`examples/adapters/http-stub/adapter.ts`), `@corridor/adapter-kit` conformance (`packages/adapter-kit/src/conformance.ts`), and engine wiring, linked from `README.md`, `docs/README.md`, and `examples/adapters/http-stub/README.md`.
