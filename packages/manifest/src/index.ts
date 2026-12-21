@@ -11,7 +11,15 @@
 import { z } from "zod";
 import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
-import { isMap, isScalar, isSeq, LineCounter, parse as parseYaml, parseDocument } from "yaml";
+import {
+  isMap,
+  isScalar,
+  isSeq,
+  LineCounter,
+  parse as parseYaml,
+  parseDocument,
+  stringify as stringifyYaml,
+} from "yaml";
 import {
   ok,
   fail,
@@ -876,7 +884,7 @@ export function parseCorridorYaml(text: string): ParseCorridorOutcome {
   return parseCorridorInternal(raw, buildYamlLineMap(text));
 }
 
-export { parseYaml };
+export { parseYaml, stringifyYaml };
 
 /**
  * Deterministic JSON stringify: object keys are sorted lexicographically,
