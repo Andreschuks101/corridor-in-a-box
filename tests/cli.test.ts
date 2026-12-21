@@ -161,10 +161,15 @@ function fixtureCopy(): string {
 }
 
 describe("corridor CLI", () => {
-  it("requires held state for run listing", () => {
-    const r = run(["runs", "list", "--state", "completed"]);
-    expect(r.status).toBe(2);
-    expect(r.stderr).toContain("corridor runs list --state held");
+  it("validates --state for run listing against canonical engine states", () => {
+    const bad = run(["runs", "list", "--state", "not_a_state"]);
+    expect(bad.status).toBe(2);
+    expect(bad.stderr).toContain("invalid --state");
+    expect(bad.stderr).toContain("Allowed values:");
+
+    const nonHeld = run(["runs", "list", "--state", "completed"], { DATABASE_URL: "" });
+    expect(nonHeld.status).toBe(1);
+    expect(nonHeld.stderr).toContain("DATABASE_URL is required");
   });
 
   it("requires an outcome and note to resolve a run", () => {
@@ -1804,6 +1809,52 @@ describe("corridor routes (#619)", () => {
       expect(r.ok).toBe(false);
       expect(!r.ok && r.error).toContain("registry CNOTACONTRACT on testnet");
     });
+  });
+});
+
+describe("corridor runs --corridor and --state filters (#1034)", () => {
+  it("accepts canonical engine states and rejects invalid states with allowed values", async () => {
+    const errSpy = vi.spyOn(console, "error").mockImplementation(() => {});
+    const logSpy = vi.spyOn(console, "log").mockImplementation(() => {});
+    try {
+      const parsed = parseListArgs([
+        "list",
+        "--state",
+        "failed",
+        "--corridor",
+        "ng-cowrie",
+        "--limit",
+        "25",
+      ]);
+      expect(parsed).toEqual({ state: "failed", corridorId: "ng-cowrie", limit: 25 });
+
+      const bad = parseListArgs(["list", "--state", "not_a_state"]);
+      expect(bad).toBeUndefined();
+      expect(errSpy.mock.calls.flat().join("\n")).toContain("Allowed values:");
+
+      const store = new InMemoryIdempotencyStore();
+      await store.create({
+        idempotencyKey: "k-failed-1",
+        corridorId: "ng-cowrie",
+        state: "failed",
+        version: 1,
+      });
+      await store.create({
+        idempotencyKey: "k-held-1",
+        corridorId: "ng-cowrie",
+        state: "held",
+        version: 1,
+      });
+
+      const code = await listHeldRuns(store, parsed!);
+      expect(code).toBe(0);
+      const output = logSpy.mock.calls.flat().join("\n");
+      expect(output).toContain("k-failed-1");
+      expect(output).not.toContain("k-held-1");
+    } finally {
+      errSpy.mockRestore();
+      logSpy.mockRestore();
+    }
   });
 });
 
