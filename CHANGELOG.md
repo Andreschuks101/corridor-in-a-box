@@ -21,6 +21,10 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html) once it reache
 
 - `docs/threat-model.md` section 3.6 covers forgery, key compromise, replay, griefing and oracle manipulation for receipts, each marked mitigated, open or accepted.
 
+### Added — end-to-end third-party adapter integration tutorial (#1059)
+
+- Expanded `docs/adapters.md` with a step-by-step walkthrough from `scripts/create-adapter.ts` through manifest declaration, `AnchorAdapter` implementation (`examples/adapters/http-stub/adapter.ts`), `@corridor/adapter-kit` conformance (`packages/adapter-kit/src/conformance.ts`), and engine wiring, linked from `README.md`, `docs/README.md`, and `examples/adapters/http-stub/README.md`.
+
 ### Changed — fail-fast CI web-data drift and OpenAPI route check (#1058)
 
 - `.github/workflows/ci.yml` runs the `web/lib/generated` drift check (including untracked files via `git status --porcelain`) and `vitest run tests/openapi.test.ts` immediately after `pnpm typecheck`, keeping all GitHub Actions SHA-pinned (`tests/workflow-pins.test.ts`).
