@@ -419,6 +419,7 @@ const NUMBER_PATTERN = /^-?\d+(?:\.\d+)?$/;
 export function validateReceiverFields(
   fields: readonly ReceiverField[],
   values: Readonly<Record<string, string>>,
+  country?: string,
 ): { valid: boolean; errors: Record<string, string> } {
   const errors: Record<string, string> = {};
   for (const field of fields) {
@@ -439,6 +440,9 @@ export function validateReceiverFields(
       errors[field.name] = `${field.label} must be a number.`;
     } else if (field.type === "date" && !DATE_PATTERN.test(value)) {
       errors[field.name] = `${field.label} must be a date.`;
+    } else if (!field.choices && country) {
+      const formatError = validateRecipientFieldFormat(field.name, value, country);
+      if (formatError) errors[field.name] = formatError;
     }
   }
   return { valid: Object.keys(errors).length === 0, errors };
@@ -492,11 +496,91 @@ export function sendBlockedBy(input: {
   nowMs: number;
   fields: readonly ReceiverField[];
   values: Readonly<Record<string, string>>;
+  country?: string;
 }): SendBlock {
   if (!input.option) return "no_route";
   if (isQuoteExpired(input.option, input.nowMs)) return "quote_expired";
-  if (!validateReceiverFields(input.fields, input.values).valid) return "fields_invalid";
+  if (!validateReceiverFields(input.fields, input.values, input.country).valid) {
+    return "fields_invalid";
+  }
   return null;
+}
+
+/**
+ * Country-specific hint text for common recipient payout rail fields.
+ */
+export function recipientFieldHint(fieldName: string, country?: string): string | undefined {
+  const lower = fieldName.toLowerCase();
+  const cc = country?.toUpperCase();
+  if (lower.includes("iban")) {
+    return "IBAN (15–34 alphanumeric characters starting with a 2-letter country code)";
+  }
+  if (lower.includes("clabe") || (cc === "MX" && lower.includes("account"))) {
+    return "18-digit Mexican CLABE account number";
+  }
+  if (lower.includes("nuban") || (cc === "NG" && lower.includes("account"))) {
+    return "10-digit Nigerian NUBAN account number";
+  }
+  if (lower.includes("phone") || lower.includes("mobile")) {
+    return "Mobile number with country code (7–15 digits, e.g. +2348012345678)";
+  }
+  if (lower.includes("account")) {
+    return "Bank account number (4–34 alphanumeric characters)";
+  }
+  return undefined;
+}
+
+/**
+ * Client-side format validation for recipient payout rail fields.
+ * Returns an inline error message when invalid, or `undefined` when valid/empty.
+ */
+export function validateRecipientFieldFormat(
+  fieldName: string,
+  rawValue: string,
+  country?: string,
+): string | undefined {
+  const trimmed = rawValue.trim();
+  if (!trimmed) return undefined;
+  const lower = fieldName.toLowerCase();
+  const cc = country?.toUpperCase();
+
+  if (lower.includes("iban")) {
+    const compact = trimmed.replace(/\s+/g, "").toUpperCase();
+    if (!/^[A-Z]{2}\d{2}[A-Z0-9]{11,30}$/.test(compact)) {
+      return "Enter a valid IBAN (2-letter country code, 2 check digits, and 11–30 alphanumeric characters).";
+    }
+    return undefined;
+  }
+
+  if (lower.includes("clabe") || (cc === "MX" && lower.includes("account"))) {
+    if (!/^\d{18}$/.test(trimmed)) {
+      return "Mexican CLABE must be exactly 18 digits.";
+    }
+    return undefined;
+  }
+
+  if (lower.includes("nuban") || (cc === "NG" && lower.includes("account"))) {
+    if (!/^\d{10}$/.test(trimmed)) {
+      return "Nigerian NUBAN account number must be exactly 10 digits.";
+    }
+    return undefined;
+  }
+
+  if (lower.includes("phone") || lower.includes("mobile")) {
+    const compact = trimmed.replace(/[\s()-]+/g, "");
+    if (!/^\+?\d{7,15}$/.test(compact)) {
+      return "Enter a valid mobile number (7–15 digits, optional leading +).";
+    }
+    return undefined;
+  }
+
+  if (lower.includes("account_number") || lower.includes("bank_account")) {
+    if (!/^[A-Za-z0-9-]{4,34}$/.test(trimmed)) {
+      return "Enter a valid bank account number (4–34 alphanumeric characters).";
+    }
+  }
+
+  return undefined;
 }
 
 export interface UnavailableLane {
