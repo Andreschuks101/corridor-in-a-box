@@ -21,6 +21,10 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html) once it reache
 
 - `docs/threat-model.md` section 3.6 covers forgery, key compromise, replay, griefing and oracle manipulation for receipts, each marked mitigated, open or accepted.
 
+### Added — manifest YAML typo and line/field error hints (#1014)
+
+- `@corridor/manifest` formats validation errors with dotted field paths, YAML line numbers when parsed from YAML text/files, and did-you-mean suggestions for unknown top-level keys (`settlment`, `recieve`, `quote_url`, etc.) while preserving the structured `ZodError` on `error.cause`.
+
 ### Added — dynamic Horizon `/fee_stats` p75 base fee estimation (#1006)
 
 - `@corridor/stellar` queries Horizon `/fee_stats` (`fee_charged.p75`, falling back to `max_fee.p75`) via `resolveDynamicBaseFeeStroops` before building settlement transactions in `StellarSettlementSubmitter` and `StellarClaimableBalanceStrategy`, clamping fees between `100` and configurable `maxFeeStroops` (default `100_000`) and falling back to the configured static fee on errors or timeouts.
