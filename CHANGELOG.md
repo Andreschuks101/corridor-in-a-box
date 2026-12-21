@@ -21,6 +21,10 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html) once it reache
 
 - `docs/threat-model.md` section 3.6 covers forgery, key compromise, replay, griefing and oracle manipulation for receipts, each marked mitigated, open or accepted.
 
+### Added — Playwright E2E dashboard regression suite (#1051)
+
+- `web/e2e/dashboard.spec.ts` exercises `/`, `/corridors/[id]`, `/rates`, `/payments`, and `ThemeToggle` dark/light persistence at desktop (`1280×800`) and mobile (`390×844`) viewports offline with zero console/page errors and zero horizontal overflow, and `web/playwright.config.ts` clears `RATE_SUMMARIES_URL` for deterministic offline webServer runs.
+
 ### Added — accessible empty and error states on `/rates` (#1044)
 
 - `web/app/rates/page.tsx` and `web/components/RateHistoryChart.tsx` share `resolveRateAvailabilityState` (`web/lib/rates.ts`) to present dedicated `role="status"` empty/unconfigured guidance and retryable `role="alert"` error states without rendering simulated placeholder rates.
