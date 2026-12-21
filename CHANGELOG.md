@@ -7,6 +7,10 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html) once it reache
 
 ## [Unreleased]
 
+### Added — published hashes are re-checked (#954)
+
+- `pnpm verify:hashes` re-reads every transaction hash in the docs, `contracts/deployments.json` and the published run history from Horizon. The `published-hashes` CI job runs it and fails on a hash that is missing, cut off or could not be checked.
+
 ### Added — design note on how the fair rate is worked out (#916)
 
 - `docs/receipts-fair-rate.md`: the promised, delivered and fair amounts, the all-in cost in
