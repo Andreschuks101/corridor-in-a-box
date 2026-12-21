@@ -7,6 +7,11 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html) once it reache
 
 ## [Unreleased]
 
+### Added — receipts guide for businesses and wallets (#960)
+
+- `docs/receipts-integration.md`: configuration, endpoints, CLI commands and the meaning of each
+  provenance, marking what exists today and which open issue adds the rest.
+
 ### Added — threat model for signed receipts (#956)
 
 - `docs/threat-model.md` section 3.6 covers forgery, key compromise, replay, griefing and oracle manipulation for receipts, each marked mitigated, open or accepted.
