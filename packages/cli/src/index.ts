@@ -66,6 +66,7 @@ import {
   type RegistryNetwork,
 } from "./plan-registry.js";
 import { routesCommand } from "./routes.js";
+import { keysCommand } from "./keys.js";
 
 /** The first line is the main usage text; the breaker help follows it. */
 const USAGE = [
@@ -77,6 +78,7 @@ const USAGE = [
   '       corridor breaker <status [corridorId] | reset <corridorId> --reason "…">',
   "       corridor new <domain> [--from-registry] [--source-asset <asset>] [--network <public|testnet>] [--out <file>] [--allow-not-runnable]",
   "       corridor new --from-registry <domain> [options]",
+  "       corridor keys check <domain> [--contract <C...>] [--network <testnet|public>] [--rpc <url>] [--json]",
   "       corridor completion <bash|zsh|fish>",
   "",
   "corridor breaker — inspect and reopen halted lanes (reads DATABASE_URL):",
@@ -103,6 +105,7 @@ async function main(argv: string[]): Promise<number> {
   if (cmd === "routes") return routesCommand(argv.slice(1));
   if (cmd === "completion") return completionCommand(argv.slice(1));
   if (cmd === "diff") return diffCommand(argv.slice(1));
+  if (cmd === "keys") return keysCommand(argv.slice(1));
   if (!cmd || (cmd !== "validate" && cmd !== "plan" && cmd !== "lint" && cmd !== "canary")) {
     console.error(USAGE);
     return EXIT_USAGE;
