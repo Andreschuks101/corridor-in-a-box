@@ -21,6 +21,10 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html) once it reache
 
 - `docs/threat-model.md` section 3.6 covers forgery, key compromise, replay, griefing and oracle manipulation for receipts, each marked mitigated, open or accepted.
 
+### Changed — fail-fast CI web-data drift and OpenAPI route check (#1058)
+
+- `.github/workflows/ci.yml` runs the `web/lib/generated` drift check (including untracked files via `git status --porcelain`) and `vitest run tests/openapi.test.ts` immediately after `pnpm typecheck`, keeping all GitHub Actions SHA-pinned (`tests/workflow-pins.test.ts`).
+
 ### Added — Playwright E2E dashboard regression suite (#1051)
 
 - `web/e2e/dashboard.spec.ts` exercises `/`, `/corridors/[id]`, `/rates`, `/payments`, and `ThemeToggle` dark/light persistence at desktop (`1280×800`) and mobile (`390×844`) viewports offline with zero console/page errors and zero horizontal overflow, and `web/playwright.config.ts` clears `RATE_SUMMARIES_URL` for deterministic offline webServer runs.
