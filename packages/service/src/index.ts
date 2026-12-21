@@ -937,7 +937,11 @@ export function createService(options: ServiceOptions): Service {
     // never surfaces internal error messages — no anchor URLs, no stack traces.
     if (req.method === "GET" && path === "/readyz") {
       if (draining) {
-        return { status: 503, body: { status: "draining", checks: [] } };
+        return {
+          status: 503,
+          body: { status: "draining", checks: [] },
+          headers: { connection: "close" },
+        };
       }
       const checks = options.readinessChecks ?? [];
       const results = await Promise.all(
@@ -1029,7 +1033,11 @@ export function createService(options: ServiceOptions): Service {
       // Refuse new payments while draining. In-flight ones that already started
       // will run to completion; only new arrivals are blocked.
       if (draining) {
-        return { status: 503, body: { error: "draining" } };
+        return {
+          status: 503,
+          body: { error: "draining" },
+          headers: { connection: "close" },
+        };
       }
       const parsed = parsePaymentBody(req.body);
       if (!parsed.ok) {
@@ -1144,7 +1152,11 @@ export function createService(options: ServiceOptions): Service {
     // it carries no idempotency key. Same auth and rate limit as /payments.
     if (req.method === "POST" && path === "/routes") {
       if (draining) {
-        return { status: 503, body: { error: "draining" } };
+        return {
+          status: 503,
+          body: { error: "draining" },
+          headers: { connection: "close" },
+        };
       }
       if (!options.routePlanning) {
         return {
@@ -1199,7 +1211,11 @@ export function createService(options: ServiceOptions): Service {
     // ruled out. Same auth (pay scope) and rate limit as /routes (#1030).
     if (req.method === "POST" && path === "/routes/compare") {
       if (draining) {
-        return { status: 503, body: { error: "draining" } };
+        return {
+          status: 503,
+          body: { error: "draining" },
+          headers: { connection: "close" },
+        };
       }
       if (!options.routePlanning) {
         return {
