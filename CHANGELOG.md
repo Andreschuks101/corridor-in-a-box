@@ -21,6 +21,10 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html) once it reache
 
 - `docs/threat-model.md` section 3.6 covers forgery, key compromise, replay, griefing and oracle manipulation for receipts, each marked mitigated, open or accepted.
 
+### Added — dynamic Horizon `/fee_stats` p75 base fee estimation (#1006)
+
+- `@corridor/stellar` queries Horizon `/fee_stats` (`fee_charged.p75`, falling back to `max_fee.p75`) via `resolveDynamicBaseFeeStroops` before building settlement transactions in `StellarSettlementSubmitter` and `StellarClaimableBalanceStrategy`, clamping fees between `100` and configurable `maxFeeStroops` (default `100_000`) and falling back to the configured static fee on errors or timeouts.
+
 ### Added — `corridor keys check` CLI command (#937)
 
 - `@corridor/cli` adds `corridor keys check <domain>` to compare an anchor's `stellar.toml` `SIGNING_KEY` against the ed25519 key bound for that domain on the Soroban receipts contract (`key_for`), reporting `match`, `mismatch`, `not-bound`, `toml-error`, or `chain-error`.
