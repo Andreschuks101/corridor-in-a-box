@@ -7,6 +7,15 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html) once it reache
 
 ## [Unreleased]
 
+### Fixed — `stellar.toml` hash pin accepts uppercase hex (#1003)
+
+- `@corridor/stellar`'s `tomlHashCheck` normalizes the attested pin (trim +
+  lowercase) before validating it, so an uppercase or mixed-case SHA-256 pin
+  matches the lowercase live digest. The TOML content is still hashed
+  byte-for-byte: CRLF vs LF, a single-byte tamper, a fetch timeout, and a
+  surfaced redirect response all fail closed, now pinned by unit tests with
+  mocked fetch (zero network calls).
+
 ### Added — ReceiptSink port in the engine (#923)
 
 - `@corridor/engine` takes an optional `ReceiptSink` on `EngineDeps.receipts`, injected like
