@@ -21,6 +21,10 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html) once it reache
 
 - `docs/threat-model.md` section 3.6 covers forgery, key compromise, replay, griefing and oracle manipulation for receipts, each marked mitigated, open or accepted.
 
+### Added — probe CSV and Markdown summary export formatters (#1015)
+
+- `@corridor/probe` exports `formatProbeReportCsv` (with RFC 4180 quoting and spreadsheet formula-injection neutralization for `=`, `+`, `-`, `@`) and `formatProbeReportMarkdown` (compact GFM summary table with receive assets and safe cell escaping).
+
 ### Added — manifest YAML typo and line/field error hints (#1014)
 
 - `@corridor/manifest` formats validation errors with dotted field paths, YAML line numbers when parsed from YAML text/files, and did-you-mean suggestions for unknown top-level keys (`settlment`, `recieve`, `quote_url`, etc.) while preserving the structured `ZodError` on `error.cause`.
