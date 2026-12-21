@@ -1917,6 +1917,13 @@ export function balanceCheck(
 }
 
 export {
+  checkSettlementReadiness,
+  destinationCheck,
+  type DestinationCheckOptions,
+  type SettlementReadinessAccount,
+  type SettlementReadinessBalance,
+  type SettlementReadinessInput,
+  type SettlementReadinessResult,
   classifyDestinationAddress,
   destinationCheck,
   type DestinationAddressClassification,
