@@ -7,6 +7,11 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html) once it reache
 
 ## [Unreleased]
 
+### Added — `corridor doctor` (#1033)
+
+- `corridor doctor` prints a PASS / WARN / FAIL checklist of the Node version, the manifests and the environment, never a secret's value, and exits 1 on any FAIL. `--live` also contacts Horizon and Soroban RPC, checking each serves `--network` (default testnet), and Postgres when `DATABASE_URL` is set.
+- An empty `HORIZON_URL`, `SOROBAN_RPC_URL` or `STELLAR_NETWORK_PASSPHRASE` now counts as unset for `corridor canary`.
+
 ### Added — published hashes are re-checked (#954)
 
 - `pnpm verify:hashes` re-reads every transaction hash in the docs, `contracts/deployments.json` and the published run history from Horizon. The `published-hashes` CI job runs it and fails on a hash that is missing, cut off or could not be checked.
