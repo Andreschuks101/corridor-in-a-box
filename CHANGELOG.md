@@ -21,6 +21,10 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html) once it reache
 
 - `docs/threat-model.md` section 3.6 covers forgery, key compromise, replay, griefing and oracle manipulation for receipts, each marked mitigated, open or accepted.
 
+### Added — accessible empty and error states on `/rates` (#1044)
+
+- `web/app/rates/page.tsx` and `web/components/RateHistoryChart.tsx` share `resolveRateAvailabilityState` (`web/lib/rates.ts`) to present dedicated `role="status"` empty/unconfigured guidance and retryable `role="alert"` error states without rendering simulated placeholder rates.
+
 ### Added — probe CSV and Markdown summary export formatters (#1015)
 
 - `@corridor/probe` exports `formatProbeReportCsv` (with RFC 4180 quoting and spreadsheet formula-injection neutralization for `=`, `+`, `-`, `@`) and `formatProbeReportMarkdown` (compact GFM summary table with receive assets and safe cell escaping).
