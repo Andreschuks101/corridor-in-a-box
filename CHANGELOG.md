@@ -7,6 +7,10 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html) once it reache
 
 ## [Unreleased]
 
+### Added — `/` and `Escape` keyboard shortcuts for dashboard anchor search (#1042)
+
+- Pressing `/` on the dashboard focuses the attested-anchor domain search input (with a subtle `/` keycap hint and `aria-keyshortcuts="/"`), and pressing `Escape` clears the active query or blurs the empty input. Typing inside inputs, textareas, selects, and `contenteditable` controls is never hijacked.
+
 ### Fixed — `stellar.toml` hash pin accepts uppercase hex (#1003)
 
 - `@corridor/stellar`'s `tomlHashCheck` normalizes the attested pin (trim +
