@@ -3692,6 +3692,18 @@ describe("routing choice in the audit trail", () => {
   });
 });
 
+describe("promised amounts (#927)", () => {
+  it("keeps the quoted destination amount and quote id on the run", async () => {
+    const d = deps();
+    const r = await execute(intent("promised"), corridor(), d);
+    expect(r.ok).toBe(true);
+    const run = await d.idempotency!.get("promised");
+    expect(run?.quoteId).toBeTruthy();
+    expect(run?.promisedAmount?.asset).toBeTruthy();
+    expect(run?.promisedAmount?.amount).toMatch(/^\d+(\.\d+)?$/);
+  });
+});
+
 describe("publishing receipts after completion (#925)", () => {
   const receipt: Receipt = {
     id: "a".repeat(64),
