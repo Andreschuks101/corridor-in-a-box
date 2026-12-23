@@ -7,6 +7,11 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html) once it reache
 
 ## [Unreleased]
 
+### Added — receipt events in the audit trail (#924)
+
+- `recordRunReceipt()` stores a run's receipt and writes an audit entry with `receiptId`, `receiptProvenance` and `receiptStatus`. It does not change the run.
+- `migrate()` adds a generated `corridor_audit.receipt_id` column and widens the unique constraint. Adding the column rewrites the table once, so allow for that on a large trail.
+
 ### Added — optional reference price on receipt submit (#915)
 
 - The receipts contract can read a SEP-40 oracle during `submit`: `set_oracle` (admin, off by default) and `get_reference`. A missing price or failing oracle never blocks a submission.

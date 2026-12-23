@@ -216,6 +216,7 @@ export {
 export {
   noopReceiptSink,
   InMemoryReceiptSink,
+  recordRunReceipt,
   publishRunReceipt,
   type ReceiptPublishing,
   type ReceiptSink,
