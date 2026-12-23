@@ -225,6 +225,7 @@ export {
   RECEIPTS_MIGRATION_SQL,
   RECEIPTS_ROLLBACK_SQL,
 } from "./receipts-pg";
+export { quoteHash, type QuoteCommitment } from "./quote-commitment";
 export { quoteWindowCheck } from "./quoteWindow";
 export {
   type QuoteProvider,
