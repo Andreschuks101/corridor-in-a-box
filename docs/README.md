@@ -52,3 +52,4 @@ operational runbooks for `corridor-in-a-box`.
 | **[RFC 0005](rfcs/0005-signed-receipts.md)**             | Signed transfer receipts across SEP-6, SEP-24 and SEP-31.                |
 
 - [Receipt history file](receipt-history.md): the JSON schema of the published history.
+- [zkTLS prototype plan](zktls-prototype.md): steps for one testnet proof; not yet run.
